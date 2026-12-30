@@ -1,0 +1,8 @@
+{
+    "appService.zipIgnorePattern": [
+        "node_modules{,/**}",
+        ".vscode{,/**}"
+    ],
+    "appService.defaultWebAppToDeploy": "/subscriptions/b2371b64-0a61-4350-9dcc-299e333eaafd/resourceGroups/CTS-VibeAppau2120/providers/Microsoft.Web/sites/CTS-VibeAppau21204-3",
+    "appService.deploySubpath": "."
+}

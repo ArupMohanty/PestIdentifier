@@ -1,0 +1,20 @@
+# Dependencies
+# Do not commit or deploy the node_modules directory.
+# Azure will run "npm install" on the server to get the correct
+# platform-specific binaries.
+**/node_modules
+
+# React build output
+
+
+# Local database files
+
+
+# Environment variables file
+
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env

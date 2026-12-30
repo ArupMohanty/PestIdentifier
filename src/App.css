@@ -1,0 +1,745 @@
+/* --- General App Layout --- */
+.main-content {
+  /* This prevents the landing page from having double padding from other screen styles */
+  padding: 0;
+}
+
+/* --- STYLES FOR LANDING SCREEN --- */
+.landing-container {
+  height: calc(100vh - 80px); /* Full viewport height minus header */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  align-items: flex-end; /* Aligns content to the bottom */
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 0 1rem 6rem 1rem; /* Lifts content off the bottom edge */
+}
+
+.landing-content {
+  max-width: 700px;
+  padding: 2rem;
+  background-color: rgba(17, 24, 39, 0.3); /* Semi-transparent dark background */
+  backdrop-filter: blur(8px); /* Frosted glass effect */
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.landing-title {
+  font-size: 2.5rem; /* Reduced font size */
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.landing-subtitle {
+  font-size: 1rem; /* Reduced font size */
+  color: #e5e7eb; /* Light gray for subtitle */
+  margin-bottom: 2rem;
+}
+
+.landing-cta-button {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #dc2626; /* Red button color */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.landing-cta-button:hover {
+  background-color: #b91c1c; /* Darker red on hover */
+  transform: translateY(-2px);
+}
+
+
+/* --- GENERIC SCREEN CONTAINER & SHARED STYLES --- */
+.screen-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #f9fafb; /* Softer background */
+  border: 1px solid #e5e7eb; /* Subtle border */
+  border-radius: 16px; /* More rounded corners */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+  text-align: center;
+}
+
+.screen-container h2 {
+  font-size: 1.75rem; /* Larger title */
+  font-weight: 700;
+  margin-top: 0;
+  color: #111827;
+}
+
+.screen-container p {
+  color: #4b5563;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+.error-message {
+  color: #991b1b; /* Darker red for better readability */
+  background-color: #fee2e2;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+
+/* --- SUBMISSION SCREEN STYLES --- */
+.dropzone {
+  border: 2px dashed #d1d5db;
+  border-radius: 12px; /* Consistent rounding */
+  padding: 2.5rem; /* More whitespace */
+  text-align: center;
+  cursor: pointer;
+  background-color: #ffffff;
+  transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+  margin-bottom: 1.5rem; /* More spacing */
+}
+
+.dropzone.active {
+  background-color: #eef2ff;
+  border-color: #4f46e5;
+}
+
+.dropzone.has-preview {
+  padding: 0;
+  border-style: solid;
+  border-color: #e5e7eb;
+  background-color: transparent;
+}
+
+.preview-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* Space between preview and button */
+}
+
+.preview-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+  background-color: #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.preview-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.upload-options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem; /* More space */
+}
+
+.dropzone-text {
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.upload-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem; /* Larger padding */
+  font-size: 1rem; /* Larger font */
+  font-weight: 600;
+  color: #374151;
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.upload-button:hover {
+  background-color: #f9fafb;
+  border-color: #adb5bd;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Primary Call-to-Action Button (Purple for Submission Screen) */
+.cta-button {
+  width: 100%;
+  padding: 0.875rem 1rem; /* Taller button */
+  font-size: 1.125rem; /* Larger font */
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #4f46e5; /* Primary purple */
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.cta-button:not(:disabled):hover {
+  background-color: #4338ca;
+  transform: translateY(-1px);
+}
+
+.cta-button:disabled {
+  background-color: #a5b4fc;
+  cursor: not-allowed;
+}
+
+/* Secondary button style for "Try Again" (Red) */
+.cta-button.cta-button-secondary {
+  background-color: #ef4444; /* Red color */
+}
+
+.cta-button.cta-button-secondary:hover {
+  background-color: #dc2626; /* Darker red on hover */
+}
+
+
+/* --- ANALYSIS RESULTS SCREEN --- */
+.results-area {
+  text-align: left;
+  margin-top: 1.5rem;
+  padding: 1.5rem 2rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.results-section p {
+  margin: 0.75rem 0;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.results-section strong {
+  color: #111827;
+}
+
+.loader {
+  font-weight: 500;
+  color: #4f46e5;
+  padding: 2rem;
+  text-align: center;
+}
+
+.results-image-container {
+  width: 100%;
+  max-height: 350px;
+  background-color: #f3f4f6;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.results-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.reasoning-text {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  font-style: italic;
+  color: #4b5563;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.button-group-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.button-group-results .secondary-button {
+  width: 100%;
+}
+
+
+/* --- SCOPE SCREEN (RED THEME) --- */
+.scope-section {
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.options-grid.four-cols {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.options-grid.three-cols {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.selectable-card {
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.selectable-card:hover {
+  transform: translateY(-3px);
+  border-color: #fca5a5; /* Lighter red for hover border */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.selectable-card.selected {
+  border-color: #dc2626; /* Primary red for selected border */
+  background-color: #fee2e2; /* Very light red for selected background */
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3); /* Red shadow */
+}
+
+.card-icon {
+  color: #dc2626; /* Icon color is now red */
+  margin-bottom: 0.75rem;
+}
+
+.card-icon .icon-svg {
+  width: 40px; /* Smaller icon */
+  height: 40px;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-primary-text {
+  font-weight: 600;
+  color: #111827;
+  font-size: 0.9rem; /* Smaller font to fit cards */
+}
+
+.card-secondary-text {
+  font-size: 0.8rem; /* Smaller font */
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.button-group-navigation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.button-group-navigation .cta-button {
+  background-color: #dc2626;
+}
+.button-group-navigation .cta-button:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+.button-group-navigation .cta-button:disabled {
+  background-color: #fca5a5;
+}
+
+.progress-tracker {
+  margin-bottom: 2rem;
+}
+
+.progress-tracker p {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+.progress-bar-background {
+  width: 100%;
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-foreground {
+  height: 100%;
+  background-color: #dc2626; /* Progress bar is now red */
+  border-radius: 4px;
+  transition: width 0.4s ease-in-out;
+}
+
+
+/* --- PROFESSIONAL CAMERA MODAL STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(17, 24, 39, 0.8); /* Dark, focused overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px); /* Frosted glass effect */
+  animation: fadeIn 0.3s ease-out; /* Simple fade-in animation */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background-color: white;
+  padding: 1.5rem 2rem;
+  border-radius: 16px; /* Match screen-container rounding */
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Consistent spacing */
+  transform: scale(0.95);
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.camera-container {
+  position: relative;
+  width: 100%;
+  background-color: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.camera-feed {
+  width: 100%;
+  display: block;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two equal columns */
+  gap: 1rem;
+  width: 100%;
+}
+
+.secondary-button {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #4b5563; /* Gray text */
+  background-color: #fff;
+  border: 1px solid #d1d5db; /* Gray border */
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.secondary-button:hover {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.modal-actions .cta-button {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* --- STYLES FOR DETAILS SCREEN --- */
+.details-form {
+  margin-top: 2rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box; /* Important for consistent sizing */
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #dc2626; /* Red theme focus */
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3); /* Red theme focus glow */
+}
+
+/* --- ENHANCED STYLES FOR DETAILS SCREEN --- */
+.form-section {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.radio-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.radio-label {
+  flex-grow: 1;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.radio-label:hover {
+  border-color: #fca5a5; /* Red theme hover */
+}
+
+.radio-label.selected {
+  border-color: #dc2626; /* Red theme selected */
+  background-color: #fee2e2;
+  color: #991b1b;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+/* Hide the actual radio button */
+.radio-label input[type="radio"] {
+  display: none;
+}
+
+.form-group-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* --- STYLES FOR QUOTE SCREEN --- */
+.quote-summary-details {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.quote-summary-details h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  color: #1f2937;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+}
+
+.quote-summary-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.quote-summary-details li {
+  font-size: 1rem;
+  color: #4b5563;
+}
+
+.quote-summary-details li strong {
+  color: #111827;
+  min-width: 120px;
+  display: inline-block;
+}
+
+.quote-display {
+  background-color: #dc2626; /* Red theme */
+  color: white;
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
+}
+
+.quote-label {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.9;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.quote-value {
+  font-size: 3.5rem;
+  font-weight: 800;
+  display: block;
+  line-height: 1;
+}
+
+.quote-disclaimer {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+.button-group-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* This ensures the primary button on this page is red */
+.button-group-vertical .cta-button {
+  background-color: #dc2626;
+}
+.button-group-vertical .cta-button:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+.tertiary-button {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4b5563;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.tertiary-button:hover {
+  color: #dc2626;
+  text-decoration: underline;
+}
+
+/* --- STYLES FOR CONFIRMATION SCREEN --- */
+.confirmation-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 2.5rem;
+  border: 1px solid #e5e7eb;
+}
+
+.success-icon {
+  color: #22c55e; /* Green */
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+}
+
+.lead-number {
+  background-color: #f3f4f6;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.lead-number span {
+  display: block;
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.lead-number strong {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: 2px;
+}
+
+.contact-info-notice {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.contact-info-notice p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
